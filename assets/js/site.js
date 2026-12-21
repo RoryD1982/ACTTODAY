@@ -366,7 +366,10 @@ $$("[data-filter-group]").forEach(group => {
     });
     count.textContent = n;
   };
-  [loc, kw, type].forEach(el => el.addEventListener("input", run)); run();
+  const go = $("#job-go"), base = go ? go.getAttribute("href") : "";
+  const sync = () => { if (go) go.href = kw.value.trim() ? `${base}?searchText=${encodeURIComponent(kw.value.trim())}` : base; };
+  [loc, kw, type].forEach(el => el.addEventListener("input", () => { run(); sync(); })); run();
+  kw.addEventListener("keydown", e => { if (e.key === "Enter" && go) { e.preventDefault(); location.href = go.href; } });
 })();
 
 /* ---------- form tabs + submit ---------- */

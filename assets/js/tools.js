@@ -58,9 +58,9 @@
   }
 
   /* ---------------- Find your role quiz ---------------- */
-  const DAYFORCE = "https://globalus231.dayforcehcm.com/CandidatePortal/en-US/acttoday";
+  const DAYFORCE = "https://jobs.dayforcehcm.com/acttoday/CANDIDATEPORTAL";
   const SITES = {
-    us: { label: "United States", sites: ["Berwyn, PA", "Bristol, TN", "Johnson City, TN", "Shreveport, LA", "Harlingen, TX", "Norman, OK", "San Luis, AZ", "Carmichael, CA", "Logan, UT"] },
+    us: { label: "United States", sites: ["Berwyn, PA", "Bristol, TN", "Johnson City, TN", "Shreveport, LA", "Harlingen, TX", "Pharr, TX", "Norman, OK", "San Luis, AZ", "Carmichael, CA", "Logan, UT"] },
     jm: { label: "Jamaica", sites: ["Montego Bay"] },
     gt: { label: "Guatemala", sites: ["Guatemala City"] },
     za: { label: "South Africa", sites: ["Johannesburg"] }
@@ -101,7 +101,7 @@
       const bilingual = ans.lang === "es" && key !== "lead";
       const title = (bilingual ? "Bilingual " : "") + role.t + (bilingual ? " (English/Spanish)" : "");
       let site;
-      if (ans.region === "us") site = ans.state && ans.state !== "any" ? ans.state : "one of our 9 US sites";
+      if (ans.region === "us") site = ans.state && ans.state !== "any" ? ans.state : "one of our US sites";
       else site = SITES[ans.region].sites[0] + ", " + SITES[ans.region].label;
       $(".q-role", quiz).textContent = title;
       $(".q-desc", quiz).textContent = role.d;
@@ -112,7 +112,12 @@
       if (ans.lang === "es") extras.push("Bilingual English/Spanish skills are in demand across our US and Guatemala sites.");
       if (ans.vet === "yes") extras.push("Veterans and military spouses: tell your recruiter. Your service experience counts.");
       $(".q-extra", quiz).innerHTML = extras.map(e => `<li>${e}</li>`).join("");
-      $(".q-apply", quiz).href = DAYFORCE;
+      // deep-link into Dayforce, pre-filtered to the candidate's nearest site
+      const CITY = { jm: "Montego Bay", gt: "Guatemala", za: "Johannesburg" };
+      let term = ans.region === "us" ? (ans.state && ans.state !== "any" ? (/TN/.test(ans.state) ? "Tri-Cities" : ans.state.split(/[,/]/)[0].trim()) : "") : CITY[ans.region];
+      $(".q-apply", quiz).href = term ? `${DAYFORCE}?searchText=${encodeURIComponent(term)}` : DAYFORCE;
+      $(".q-near", quiz).textContent = term ? `in ${term}` : "";
+      $(".q-all", quiz).hidden = !term;
       const f = $("#q-form"); if (f) {
         f.querySelector('[name="role"]').value = title;
         f.querySelector('[name="location"]').value = site;
