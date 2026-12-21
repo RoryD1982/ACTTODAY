@@ -85,7 +85,7 @@ $$("canvas[data-network]").forEach(c => {
   const ctx = c.getContext("2d");
   const density = parseFloat(c.dataset.network) || 1;
   let W, H, nodes = [], pulses = [], visible = true, mouse = { x: -1e4, y: -1e4 };
-  const cols = ["#15CAD8", "#5C7BFF", "#8A4CEA", "#F14AB3"];
+  const cols = ["#5C7BFF", "#8EA2FF", "#FFFFFF"];
   function init() {
     ({ w: W, h: H } = fitCanvas(c));
     const n = Math.round((W * H) / (16000 * DPR * DPR) * density);
@@ -111,7 +111,7 @@ $$("canvas[data-network]").forEach(c => {
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
       const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
       if (d < LINK) {
-        ctx.strokeStyle = `rgba(92,123,255,${(1 - d / LINK) * .28})`;
+        ctx.strokeStyle = `rgba(142,162,255,${(1 - d / LINK) * .22})`;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         if (!reduced && Math.random() < .0009 && pulses.length < 40) pulses.push({ a, b, t: 0, c: a.c });
       }
@@ -194,7 +194,7 @@ $$("canvas[data-globe]").forEach(c => {
     }
     ctx.clearRect(0, 0, W, H);
     const g = ctx.createRadialGradient(W / 2 - R * .3, H / 2 - R * .4, R * .1, W / 2, H / 2, R * 1.25);
-    g.addColorStop(0, "rgba(138,76,234,.30)"); g.addColorStop(.7, "rgba(21,41,90,.6)"); g.addColorStop(1, "rgba(6,16,58,0)");
+    g.addColorStop(0, "rgba(12,52,235,.35)"); g.addColorStop(.7, "rgba(21,41,90,.6)"); g.addColorStop(1, "rgba(6,16,58,0)");
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, H / 2, R * 1.25, 0, 7); ctx.fill();
     ctx.strokeStyle = "rgba(92,123,255,.35)"; ctx.lineWidth = DPR;
     ctx.beginPath(); ctx.arc(W / 2, H / 2, R, 0, 7); ctx.stroke();
@@ -213,10 +213,10 @@ $$("canvas[data-globe]").forEach(c => {
         if (p.z < -.1) { started = false; continue; }
         started ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); started = true;
       }
-      ctx.strokeStyle = on ? "rgba(21,202,216,.55)" : "rgba(21,202,216,.1)"; ctx.lineWidth = 1.2 * DPR; ctx.stroke();
+      ctx.strokeStyle = on ? "rgba(142,162,255,.6)" : "rgba(142,162,255,.12)"; ctx.lineWidth = 1.2 * DPR; ctx.stroke();
       if (on && !reduced) {
         const k = ((t * .006) + i * .13) % 1, p = proj(slerp(hq.v, s.v, k));
-        if (p.z > 0) { ctx.fillStyle = "#FFC935"; ctx.beginPath(); ctx.arc(p.x, p.y, 2.6 * DPR, 0, 7); ctx.fill(); }
+        if (p.z > 0) { ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(p.x, p.y, 2.6 * DPR, 0, 7); ctx.fill(); }
       }
     });
     // pins
@@ -225,9 +225,9 @@ $$("canvas[data-globe]").forEach(c => {
       const p = proj(s.v); if (p.z < .05) return;
       const on = focus === "all" || focus === s.r || s.hq;
       const pulse = (t * .02 + s.lat) % 1;
-      ctx.strokeStyle = s.hq ? `rgba(241,74,179,${1 - pulse})` : `rgba(21,202,216,${(1 - pulse) * (on ? 1 : .2)})`;
+      ctx.strokeStyle = s.hq ? `rgba(255,255,255,${1 - pulse})` : `rgba(142,162,255,${(1 - pulse) * (on ? 1 : .2)})`;
       ctx.lineWidth = 1.5 * DPR; ctx.beginPath(); ctx.arc(p.x, p.y, (4 + pulse * 12) * DPR, 0, 7); ctx.stroke();
-      ctx.fillStyle = s.hq ? "#F14AB3" : on ? "#15CAD8" : "rgba(21,202,216,.3)";
+      ctx.fillStyle = s.hq ? "#FFFFFF" : on ? "#8EA2FF" : "rgba(142,162,255,.3)";
       ctx.beginPath(); ctx.arc(p.x, p.y, 4 * DPR, 0, 7); ctx.fill();
       if (on && (focus !== "all" || s.hq || s.r !== "us")) {
         ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillText(s.n, p.x + 9 * DPR, p.y + (4 + (s.ly || 0)) * DPR);
@@ -324,7 +324,7 @@ $$(".film").forEach(film => {
   const c = $(".stage canvas", film);
   if (!c) return;
   const ctx = c.getContext("2d");
-  let W, H, ps = [], hue = ["#15CAD8", "#5C7BFF", "#8A4CEA", "#F14AB3", "#EF783F", "#FFC935"], mode = 0;
+  let W, H, ps = [], hue = ["#8EA2FF", "#5C7BFF", "#FFFFFF"], mode = 0;
   const resize = () => { ({ w: W, h: H } = fitCanvas(c)); ps = Array.from({ length: 120 }, () => ({ x: Math.random() * W, y: Math.random() * H, a: Math.random() * 6.28, s: (Math.random() * .6 + .2) * DPR, r: Math.random() * 2 * DPR + .5 })); };
   resize(); new ResizeObserver(resize).observe(c);
   film.addEventListener("scene", e => mode = e.detail);

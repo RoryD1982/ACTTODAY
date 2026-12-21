@@ -465,3 +465,95 @@ section{position:relative}
 .film .scene .big{font-size:clamp(2.6rem,19cqw,12rem)}
 .film .scene p{font-size:clamp(.72rem,2cqw,1.15rem)}
 .film .cap{font-size:clamp(.6rem,1.3cqw,.78rem)}
+
+/* =========================================================
+   v2 — ACT brand discipline
+   Text, buttons and accents use the logo blue only.
+   Colour lives in tiles, cycling ACT's tile colours:
+   purple · pink · teal · orange · green
+   ========================================================= */
+:root{
+  --tile-1:#8A4CEA; --tile-2:#F14AB3; --tile-3:#15CAD8; --tile-4:#EF783F; --tile-5:#198754;
+  --blue-on-dark:#8EA2FF;
+  --spectrum:var(--brand);
+}
+/* headline accents: logo blue, no gradients */
+.grad-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--brand)}
+.dark .grad-text,.hero .grad-text,.page-hero .grad-text,.cta-band .grad-text,.film .grad-text,.article-hero .grad-text{color:var(--blue-on-dark)}
+.eyebrow{color:var(--brand)}
+.dark .eyebrow,.hero .eyebrow,.page-hero .eyebrow,.cta-band .eyebrow,.article-hero .eyebrow{color:var(--blue-on-dark)}
+.stat strong{background:none;color:var(--brand)}
+.dark .stat strong{color:#fff}
+.link-arrow,.dark .link-arrow{color:var(--brand)}
+.dark .link-arrow{color:#fff}
+
+/* buttons: blue primary, white on dark */
+.btn-primary,.btn-primary:hover{background:var(--brand);box-shadow:0 14px 30px -14px rgba(12,52,235,.7)}
+.btn-primary:hover{background:#0A2BC4}
+.btn-teal{background:#fff;color:var(--ink);box-shadow:0 14px 30px -16px rgba(0,0,0,.5)}
+.btn-teal:hover{background:var(--paper)}
+.paper .btn-teal,.pad:not(.dark) .btn-teal{background:var(--ink);color:#fff}
+.dark .btn-ghost:hover,.hero .btn-ghost:hover,.page-hero .btn-ghost:hover,.cta-band .btn-ghost:hover,.site-header .btn-ghost:hover{border-color:#fff;color:#fff}
+
+/* calm the backgrounds: blue-only glow */
+.glow-orbs i:nth-child(1){background:var(--brand)}
+.glow-orbs i:nth-child(2){background:#1F45F0;opacity:.35}
+.glow-orbs i:nth-child(3),.glow-orbs i:nth-child(4){background:#2B52FF;opacity:.18}
+.pill b{background:var(--brand);color:#fff}
+.badge-row svg{color:var(--blue-on-dark)}
+.marquee span::before{background:var(--brand)}
+.check li::before{background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+.door .tag{color:var(--blue-on-dark)}
+.door::before{--glow:rgba(12,52,235,.6)}
+.door.recruit{--glow:rgba(12,52,235,.6)}
+.door:hover{border-color:rgba(142,162,255,.7)}
+.door:hover .go{background:var(--brand);color:#fff}
+.scroll-cue::after{background:#fff}
+.quote-card{background:var(--brand)}
+.prose blockquote{border-left-color:var(--brand)}
+.region-tabs button.on{background:#fff;border-color:#fff;color:var(--ink)}
+.filters button.on,.filters button:hover{background:var(--brand);border-color:var(--brand)}
+.form-tabs button.on{background:var(--brand)}
+.role .chip,.role .chip.blue{background:rgba(12,52,235,.08);color:var(--brand)}
+.progress{background:var(--brand)}
+.timeline::before{background:linear-gradient(#fff,var(--brand-2),transparent)}
+.timeline div::before{border-color:#fff}
+.timeline b{color:#fff}
+.handoff{color:#fff;border-color:rgba(255,255,255,.4)}
+.bubble.human{background:#fff;color:var(--ink)}
+.bubble.ai{background:var(--brand)}
+.steps li::before{color:var(--brand)}
+.faq summary::after{color:var(--brand)}
+.film .scene .k{color:var(--blue-on-dark)}
+.film .track i{background:#fff}
+.film .cap i{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+
+/* white cards: blue icons only */
+.card .ico,.card .ico.c-teal,.card .ico.c-purple,.card .ico.c-pink,.card .ico.c-orange,.card .ico.c-sun{color:var(--brand);background:rgba(12,52,235,.08)}
+.dark .card .ico{color:#fff;background:rgba(255,255,255,.1)}
+.card::after{background:var(--brand)}
+
+/* ---------- ACT colour tiles ---------- */
+.tile-1{--tile:var(--tile-1)}.tile-2{--tile:var(--tile-2)}.tile-3{--tile:var(--tile-3)}.tile-4{--tile:var(--tile-4)}.tile-5{--tile:var(--tile-5)}
+.ind,.perk{position:relative;overflow:hidden;color:#fff;border:0;border-radius:12px;background:var(--tile,var(--tile-1))}
+.ind:nth-child(5n+1),.perk:nth-child(5n+1){--tile:var(--tile-1)}
+.ind:nth-child(5n+2),.perk:nth-child(5n+2){--tile:var(--tile-2)}
+.ind:nth-child(5n+3),.perk:nth-child(5n+3){--tile:var(--tile-3)}
+.ind:nth-child(5n+4),.perk:nth-child(5n+4){--tile:var(--tile-4)}
+.ind:nth-child(5n+5),.perk:nth-child(5n+5){--tile:var(--tile-5)}
+/* duotone texture: soft light + big watermark icon */
+.ind::before,.perk::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.22),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(0,0,0,.18),transparent 60%);pointer-events:none}
+.ind{aspect-ratio:1/1;min-height:0;padding:28px;justify-content:space-between;gap:16px;transition:transform .35s,box-shadow .35s}
+.ind:hover{background:var(--tile);color:#fff;transform:translateY(-6px);box-shadow:0 30px 50px -28px var(--tile)}
+.ind svg,.ind:nth-child(n) svg{position:absolute;right:-18%;bottom:-18%;width:78%;height:78%;color:#fff;opacity:.16;stroke-width:1.2;transition:transform .6s,opacity .4s}
+.ind:hover svg{color:#fff;transform:scale(1.08) rotate(-6deg);opacity:.24}
+.ind > div{position:relative;display:flex;flex-direction:column;gap:10px;height:100%}
+.ind h4{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.2}
+.ind p,.ind:hover p{color:rgba(255,255,255,.9);font-size:.92rem}
+.ind > div::after{content:"";margin-top:auto;width:44px;height:44px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306103A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .3s}
+.ind:hover > div::after{transform:translateX(6px)}
+.perk{padding:30px;min-height:220px}
+.perk svg,.perk:nth-child(n) svg{color:#fff;position:relative}
+.perk h4,.perk p{position:relative}
+.perk p{color:rgba(255,255,255,.9)}
+.ind h4,.ind p,.perk h4,.perk p{text-shadow:0 1px 10px rgba(0,0,0,.18)}

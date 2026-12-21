@@ -14,8 +14,9 @@ A modern, static rebuild of acttoday.com for B2B enquiries and recruitment. Plai
 | `contact.html` | B2B enquiry form and careers form (tabbed; `?type=careers` opens careers) |
 
 ## Brand
-Colours are taken from acttoday.com and set in `:root` in `assets/css/site.css`:
-Blue `#0C34EB` · Navy `#15295A` · Teal `#15CAD8` · Purple `#8A4CEA` · Pink `#F14AB3` · Orange `#EF783F` · Yellow `#FFC935` · Light `#F4F6FA`.
+Taken from acttoday.com and set in `:root` in `assets/css/site.css`.
+- **Type, buttons and accents:** logo blue `#0C34EB` only, on white, light grey `#F4F6FA` or deep navy.
+- **Colour tiles** (industries, benefits, article images) cycle ACT's tile colours: purple `#8A4CEA` · pink `#F14AB3` · teal `#15CAD8` · orange `#EF783F` · green `#198754`, with white text and a round white arrow.
 
 ## Forms → HubSpot
 At the top of `assets/js/site.js`, fill in `hubspotPortalId`, `b2bFormId` and `careersFormId`. Until then, forms open an email draft to info@ / recruiting@acttoday.com.
