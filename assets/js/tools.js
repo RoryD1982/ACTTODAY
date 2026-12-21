@@ -31,6 +31,7 @@
       const next = onCost + nearCost + ai;
       const save = Math.max(0, cur - next);
       tween($("#r-save"), save * 12, short);
+      const sm = $("#r-save-m"); if (sm) sm.textContent = short(save * 12);
       tween($("#r-pct"), cur ? save / cur * 100 : 0, v => Math.round(v) + "%");
       tween($("#r-cur"), cur * 12, short);
       tween($("#r-new"), next * 12, short);
@@ -49,6 +50,14 @@
       inputs.forEach(i => { if (i.type === "range") i.style.setProperty("--p", ((i.value - i.min) / (i.max - i.min) * 100) + "%"); });
     }
     inputs.forEach(i => i.addEventListener("input", run));
+    // phones: show a floating savings bar while the sliders are on screen
+    const bar = $(".save-bar", calc), panel = $(".calc-in", calc), heroNum = $("#r-save-anchor");
+    if (bar && "IntersectionObserver" in window) {
+      let inPanel = false, numVis = false;
+      const upd = () => bar.classList.toggle("on", inPanel && !numVis && innerWidth < 981);
+      new IntersectionObserver(es => { inPanel = es[0].isIntersecting; upd(); }, { threshold: .05 }).observe(panel);
+      new IntersectionObserver(es => { numVis = es[0].isIntersecting; upd(); }).observe(heroNum);
+    }
     $$("[data-preset]", calc).forEach(b => b.addEventListener("click", () => {
       const p = JSON.parse(b.dataset.preset);
       Object.entries(p).forEach(([k, v]) => { const i = $(`input[data-k="${k}"]`, calc); if (i) i.value = v; });
