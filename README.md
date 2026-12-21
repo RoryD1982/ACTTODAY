@@ -11,6 +11,9 @@ A modern, static rebuild of acttoday.com for B2B enquiries and recruitment. Plai
 | `about.html` | ESOP story, timeline, locations globe |
 | `careers.html` | Role finder (links to Dayforce), "life at ACT" film, benefits, hiring steps, FAQ |
 | `insights.html` + `insights/*.html` | Articles and news with category filters |
+| `industries/*.html` | One page per industry (11): challenges, ACT advantage, services, common programs |
+| `savings-calculator.html` | Interactive savings estimate with lead capture (estimate is attached to the enquiry) |
+| `find-your-role.html` | 6-question careers quiz → role + site → Dayforce or recruiter call-back. Also embedded on Careers. Use as the landing page for recruitment ads |
 | `contact.html` | B2B enquiry form and careers form (tabbed; `?type=careers` opens careers) |
 
 ## Brand
