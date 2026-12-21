@@ -410,3 +410,19 @@ $$("form[data-kind]").forEach(form => form.addEventListener("submit", async e =>
 
 /* year */
 $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
+
+/* ---------- mega-menu: mobile toggles, keyboard, close on Escape ---------- */
+(() => {
+  const dds = $$(".nav .dd");
+  dds.forEach(dd => {
+    const t = $(".dd-tog", dd);
+    t && t.addEventListener("click", () => {
+      const open = !dd.classList.contains("open");
+      dds.forEach(o => { o.classList.remove("open"); const b = $(".dd-tog", o); b && b.setAttribute("aria-expanded", "false"); });
+      dd.classList.toggle("open", open); t.setAttribute("aria-expanded", open);
+    });
+  });
+  addEventListener("keydown", e => {
+    if (e.key === "Escape") { dds.forEach(o => o.classList.remove("open")); document.activeElement && document.activeElement.closest(".dd") && document.activeElement.blur(); }
+  });
+})();

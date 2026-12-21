@@ -747,14 +747,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
    Home hero v2 — light, human, on-brand
    ========================================================= */
 /* header over a light hero */
-.light-top .site-header:not(.scrolled) .nav a{color:var(--text)}
-.light-top .site-header:not(.scrolled) .nav a:hover,.light-top .site-header:not(.scrolled) .nav a[aria-current="page"]{color:var(--brand);background:rgba(12,52,235,.07)}
-.light-top .site-header:not(.scrolled) .logo{color:var(--brand)}
-.light-top .site-header:not(.scrolled) .logo small{color:var(--text-soft);border-left-color:var(--line-dark)}
-.light-top .site-header:not(.scrolled) .btn-ghost{border-color:var(--line-dark);color:var(--text)}
-.light-top .site-header:not(.scrolled) .btn-teal{background:var(--brand);color:#fff}
-.light-top .site-header:not(.scrolled) .menu-btn{background:rgba(12,52,235,.08)}
-.light-top .site-header:not(.scrolled) .menu-btn span,.light-top .site-header:not(.scrolled) .menu-btn span::before,.light-top .site-header:not(.scrolled) .menu-btn span::after{background:var(--ink)}
+.light-top:not(.menu-open) .site-header:not(.scrolled) .nav a{color:var(--text)}
+.light-top:not(.menu-open) .site-header:not(.scrolled) .nav a:hover,.light-top:not(.menu-open) .site-header:not(.scrolled) .nav a[aria-current="page"]{color:var(--brand);background:rgba(12,52,235,.07)}
+.light-top:not(.menu-open) .site-header:not(.scrolled) .logo{color:var(--brand)}
+.light-top:not(.menu-open) .site-header:not(.scrolled) .logo small{color:var(--text-soft);border-left-color:var(--line-dark)}
+.light-top:not(.menu-open) .site-header:not(.scrolled) .btn-ghost{border-color:var(--line-dark);color:var(--text)}
+.light-top:not(.menu-open) .site-header:not(.scrolled) .btn-teal{background:var(--brand);color:#fff}
+.light-top:not(.menu-open) .site-header:not(.scrolled) .menu-btn{background:rgba(12,52,235,.08)}
+.light-top:not(.menu-open) .site-header:not(.scrolled) .menu-btn span,.light-top:not(.menu-open) .site-header:not(.scrolled) .menu-btn span::before,.light-top:not(.menu-open) .site-header:not(.scrolled) .menu-btn span::after{background:var(--ink)}
 .light-top.menu-open .site-header .nav a{color:#fff}
 
 .hx{position:relative;background:#fff;padding:140px 0 0;overflow:hidden}
@@ -819,3 +819,77 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .hx-copy{min-width:0}
 .hx h1{font-size:clamp(2.6rem,5.2vw,4.8rem)}
 @media (max-width:560px){.hx-card.c2{display:none}.hx-card.c1{top:2%;left:0}.hx-chip{left:0;bottom:0;padding:10px 14px}.hx-chip b{font-size:1.3rem}}
+
+/* =========================================================
+   Mega-menu dropdowns
+   ========================================================= */
+.site-header .wrap{position:relative}
+.nav .dd{position:static;display:flex;align-items:center}
+.nav .dd-top{display:inline-flex;align-items:center;gap:6px}
+.nav .chev{width:14px;height:14px;transition:transform .25s;opacity:.7}
+.dd-tog{display:none}
+.mega{position:absolute;left:0;right:0;top:100%;padding-top:10px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:120}
+.mega.narrow{left:auto;right:auto;width:min(760px,92vw);left:50%;transform:translate(-50%,8px)}
+.dd:hover .mega,.dd:focus-within .mega,.dd.open .mega{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.dd:hover .mega.narrow,.dd:focus-within .mega.narrow,.dd.open .mega.narrow{transform:translate(-50%,0)}
+.dd:hover .dd-top .chev,.dd:focus-within .dd-top .chev{transform:rotate(180deg)}
+.mega-in{display:flex;gap:18px;padding:18px;border-radius:20px;background:#fff;box-shadow:0 40px 80px -30px rgba(6,16,58,.45),0 0 0 1px rgba(21,41,90,.06);color:var(--text)}
+.mega-col{flex:1;min-width:0;padding:8px}
+.mega-h{display:flex;justify-content:space-between;align-items:center;margin:0 6px 12px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mega-h a{display:inline-flex;align-items:center;gap:6px;color:var(--brand) !important;background:none !important;padding:0 !important;font-size:.72rem !important;letter-spacing:.1em}
+.mega-h a svg{width:13px;height:13px}
+.mega-grid{display:grid;gap:4px}
+.mega-grid.c3{grid-template-columns:repeat(3,1fr)}
+.mega-grid.c2{grid-template-columns:repeat(2,1fr)}
+.mega-grid.c1{grid-template-columns:1fr}
+.nav .mega a.mi{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;color:var(--text);font-size:.92rem;background:none;transition:background .2s}
+.nav .mega a.mi:hover{background:var(--paper);color:var(--text)}
+.mi b{display:block;font-weight:700;color:var(--ink);line-height:1.25}
+.mi small{display:block;font-size:.8rem;color:var(--text-soft);font-weight:500;margin-top:2px}
+.mi-ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(12,52,235,.08);color:var(--brand);transition:background .2s,color .2s}
+.mi-ic svg{width:20px;height:20px}
+.nav .mega a.mi:hover .mi-ic{background:var(--brand);color:#fff}
+.mi .thumb{position:relative;display:block;width:40px;height:40px;border-radius:10px;overflow:hidden;background:var(--tile);isolation:isolate}
+.mi .thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply}
+.mega-grid.inds .mi-ic{background:none}
+.nav .mega a.mi.all{justify-content:space-between;background:var(--paper)}
+.nav .mega a.mi.all svg{width:16px;height:16px;color:var(--brand)}
+.nav .mega a.mega-promo{position:relative;flex:0 0 250px;display:flex;align-items:flex-end;padding:22px;border-radius:16px;overflow:hidden;background:var(--brand);color:#fff;isolation:isolate}
+.mega-promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.mega-promo.has-img::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,16,58,.92),rgba(6,16,58,.1) 70%)}
+.mega-promo:not(.has-img)::before{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 70%);z-index:-1}
+.mega-promo:hover img{transform:scale(1.06)}
+.mp-in small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.mp-in b{display:block;font-family:var(--display);font-size:1.25rem;line-height:1.2;margin-bottom:14px}
+.mp-cta{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.88rem;padding:9px 14px;border-radius:999px;background:#fff;color:var(--ink)}
+.mp-cta svg{width:14px;height:14px}
+/* light-top header: chevrons follow text colour automatically */
+
+/* mobile: accordion */
+@media (max-width:1060px){
+  .menu-open .nav{overflow-y:auto}
+  .nav .dd{display:block;position:relative}
+  .menu-open .nav .dd-top{display:flex;width:100%;font-size:1.3rem;padding:16px 10px;border-bottom:1px solid var(--line);color:#fff}
+  .nav .dd-top .chev{display:none}
+  .dd-tog{display:grid;place-items:center;position:absolute;right:0;top:8px;width:44px;height:44px;border-radius:12px;color:#fff;background:rgba(255,255,255,.08)}
+  .dd-tog .chev{width:18px;height:18px;opacity:1}
+  .dd.open .dd-tog .chev{transform:rotate(180deg)}
+  .mega,.mega.narrow{position:static;width:auto;transform:none!important;opacity:1;visibility:visible;padding:0;display:none}
+  .dd:hover .mega,.dd:focus-within .mega{display:none}
+  .dd.open .mega{display:block}
+  .mega-in{flex-direction:column;background:transparent;box-shadow:none;padding:6px 0 14px}
+  .mega-grid.c3,.mega-grid.c2{grid-template-columns:1fr}
+  .mega-h{display:none}
+  .nav .mega a.mi{color:#fff;padding:10px 8px;font-size:1rem;border:0}
+  .mi b{color:#fff}.mi small{color:rgba(255,255,255,.6)}
+  .mi-ic{background:rgba(255,255,255,.08);color:#fff}
+  .nav .mega a.mi:hover{background:rgba(255,255,255,.06)}
+  .nav .mega a.mi.all{background:rgba(255,255,255,.06)}
+  .nav .mega a.mega-promo{flex:auto;min-height:140px}
+}
+.nav .mega a.mega-promo,.light-top:not(.menu-open) .site-header:not(.scrolled) .nav .mega a.mega-promo{color:#fff;background-color:var(--brand)}
+.light-top:not(.menu-open) .site-header:not(.scrolled) .nav .mega a.mi{color:var(--text)}
+.mega-promo.has-img::before{background:linear-gradient(0deg,rgba(6,16,58,.95) 10%,rgba(6,16,58,.55) 55%,rgba(6,16,58,.1))}
+.mega-promo.has-img img{object-position:50% 20%}
+.menu-open .site-header{background:rgba(6,16,58,.97)}
+.menu-open .nav a[aria-current="page"]{color:#fff}
