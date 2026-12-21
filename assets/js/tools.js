@@ -72,7 +72,8 @@
     us: { label: "United States", sites: ["Berwyn, PA", "Bristol, TN", "Johnson City, TN", "Shreveport, LA", "Harlingen, TX", "Pharr, TX", "Norman, OK", "San Luis, AZ", "Carmichael, CA", "Logan, UT"] },
     jm: { label: "Jamaica", sites: ["Montego Bay"] },
     gt: { label: "Guatemala", sites: ["Guatemala City"] },
-    za: { label: "South Africa", sites: ["Johannesburg"] }
+    za: { label: "South Africa", sites: ["Johannesburg"] },
+    ph: { label: "Philippines", sites: ["Manila"] }
   };
   const ROLES = {
     care: { t: "Customer Care Representative", d: "Help customers of well-known brands by phone, chat and email. No experience needed: paid training gets you ready.", ic: "headset" },
@@ -119,14 +120,24 @@
       if (ans.exp === "none") extras.push("No experience? Perfect. Training is paid and starts from the basics.");
       if (ans.exp === "lead") extras.push("With leadership experience, ask about Team Lead roles too. More than 90% of ACT's leaders were promoted from within.");
       if (ans.lang === "es") extras.push("Bilingual English/Spanish skills are in demand across our US and Guatemala sites.");
+      if (ans.region === "gt") extras.push("Guatemala City roles need about 75% English and are on-site in Zona 10 or Zona 13. ¡Agenda tu entrevista virtual!");
+      if (ans.region === "jm") extras.push("Montego Bay roles are on-site at Barnett Tech Park. Follow ACT Montego Bay on Facebook for hiring events.");
       if (ans.vet === "yes") extras.push("Veterans and military spouses: tell your recruiter. Your service experience counts.");
       $(".q-extra", quiz).innerHTML = extras.map(e => `<li>${e}</li>`).join("");
       // deep-link into Dayforce, pre-filtered to the candidate's nearest site
-      const CITY = { jm: "Montego Bay", gt: "Guatemala", za: "Johannesburg" };
+      const CITY = { jm: "Montego Bay", gt: "Guatemala", za: "Johannesburg", ph: "Manila" };
       let term = ans.region === "us" ? (ans.state && ans.state !== "any" ? (/TN/.test(ans.state) ? "Tri-Cities" : ans.state.split(/[,/]/)[0].trim()) : "") : CITY[ans.region];
       $(".q-apply", quiz).href = term ? `${DAYFORCE}?searchText=${encodeURIComponent(term)}` : DAYFORCE;
       $(".q-near", quiz).textContent = term ? `in ${term}` : "";
       $(".q-all", quiz).hidden = !term;
+      // Guatemala City hires through a virtual-interview booking form (per ACT's careers FAQs)
+      if (ans.region === "gt") {
+        $(".q-apply", quiz).href = "https://60ghltvm.forms.app/applytoact-1";
+        $(".q-near", quiz).textContent = "";
+        $(".q-apply", quiz).firstChild.textContent = "Book your virtual interview ";
+      } else {
+        $(".q-apply", quiz).firstChild.textContent = "See live jobs ";
+      }
       const f = $("#q-form"); if (f) {
         f.querySelector('[name="role"]').value = title;
         f.querySelector('[name="location"]').value = site;

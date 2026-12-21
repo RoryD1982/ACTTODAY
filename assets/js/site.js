@@ -142,17 +142,20 @@ $$("canvas[data-network]").forEach(c => {
 /* ---------- 3D globe with ACT sites ---------- */
 const ACT_SITES = [
   { n: "Berwyn, PA", lat: 40.04, lon: -75.44, hq: true, r: "us" },
-  { n: "Bristol, TN", lat: 36.6, lon: -82.19, r: "us" },
+  { n: "Blountville, TN", lat: 36.53, lon: -82.33, r: "us" },
   { n: "Johnson City, TN", lat: 36.31, lon: -82.35, r: "us" },
   { n: "Shreveport, LA", lat: 32.52, lon: -93.75, r: "us" },
   { n: "Harlingen, TX", lat: 26.19, lon: -97.7, r: "us" },
+  { n: "Pharr, TX", lat: 26.19, lon: -98.18, r: "us" },
   { n: "Norman, OK", lat: 35.22, lon: -97.44, r: "us" },
   { n: "San Luis, AZ", lat: 32.49, lon: -114.78, r: "us" },
+  { n: "Douglas, AZ", lat: 31.34, lon: -109.55, r: "us" },
   { n: "Carmichael, CA", lat: 38.62, lon: -121.33, r: "us" },
   { n: "Logan, UT", lat: 41.74, lon: -111.83, r: "us" },
   { n: "Montego Bay, Jamaica", lat: 18.47, lon: -77.92, r: "near", ly: -12 },
   { n: "Guatemala City, Guatemala", lat: 14.63, lon: -90.51, r: "near" },
-  { n: "Johannesburg, South Africa", lat: -26.2, lon: 28.05, r: "off" }
+  { n: "Johannesburg, South Africa", lat: -26.2, lon: 28.05, r: "off" },
+  { n: "Manila, Philippines", lat: 14.6, lon: 120.98, r: "off" }
 ];
 $$("canvas[data-globe]").forEach(c => {
   const ctx = c.getContext("2d");
@@ -428,4 +431,12 @@ $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
   addEventListener("keydown", e => {
     if (e.key === "Escape") { dds.forEach(o => o.classList.remove("open")); document.activeElement && document.activeElement.closest(".dd") && document.activeElement.blur(); }
   });
+})();
+
+/* ---------- careers FAQ location tabs (also opens via #tn, #jm, #gt, #za, #us) ---------- */
+(() => {
+  const tabs = $$(".faq-tabs button"); if (!tabs.length) return;
+  const show = k => { tabs.forEach(t => t.classList.toggle("on", t.dataset.loc === k)); $$(".faq-pane").forEach(p => p.classList.toggle("on", p.dataset.pane === k)); };
+  tabs.forEach(t => t.addEventListener("click", () => { show(t.dataset.loc); history.replaceState(null, "", "#" + t.dataset.loc); }));
+  const h = location.hash.slice(1); if (h && $(`.faq-pane[data-pane="${h}"]`)) show(h);
 })();

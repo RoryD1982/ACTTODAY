@@ -997,3 +997,36 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .hero-actions .btn{justify-content:center}
   .region-tabs button{padding:8px 13px;font-size:.8rem}
 }
+
+/* =========================================================
+   v4 — acttoday.com structure: solution pages, FAQs, blog
+   ========================================================= */
+.mi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:980px){.mi-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.mi-grid{grid-template-columns:1fr}}
+.mi-card{display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;background:#fff;border:1px solid var(--line-dark);transition:transform .25s,border-color .25s,box-shadow .25s}
+.mi-card:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 20px 40px -28px rgba(12,52,235,.5)}
+.mi-card b{display:block;font-family:var(--display);color:var(--ink);font-size:.98rem}
+.mi-card small{display:block;color:var(--text-soft);font-size:.8rem}
+.mi-card > svg{margin-left:auto;width:16px;height:16px;color:var(--brand);flex:0 0 auto}
+.mi-card .mi-ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(12,52,235,.08);color:var(--brand)}
+.mi-card .mi-ic svg{width:20px;height:20px}
+.chal .n svg{width:20px;height:20px}
+.ph-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.post:hover .ph-thumb img{transform:scale(1.06)}
+.sub-nav{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line-dark);margin-bottom:30px}
+.sub-nav a{padding:10px 18px;border-radius:999px;font-weight:700;font-size:.9rem;color:var(--text-soft)}
+.sub-nav a.on{background:var(--brand);color:#fff}
+.faq-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.faq-tabs button{padding:11px 18px;border-radius:999px;border:1.5px solid var(--line-dark);background:#fff;font-weight:700;font-size:.9rem;color:var(--text-soft)}
+.faq-tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.faq-pane{display:none;animation:qin .35s ease}
+.faq-pane.on{display:block}
+.faq-h{font-size:1.5rem;margin-bottom:18px}
+.faq-h small{font-family:var(--font);font-size:.95rem;font-weight:600;color:var(--muted);margin-left:8px}
+.faq-pane .faq{max-width:none}
+.faq-a{padding:0 0 22px;color:var(--text-soft)}
+.faq-a a,.faq p a{color:var(--brand);font-weight:700}
+.faq-a ul{padding-left:1.2em;display:grid;gap:4px}
+.article-cover img{display:block}
+@media (max-width:560px){.faq-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}.faq-tabs button{white-space:nowrap}.sub-nav a{padding:9px 13px;font-size:.84rem}}

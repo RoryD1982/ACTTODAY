@@ -2,19 +2,22 @@
 
 A modern, static rebuild of acttoday.com for B2B enquiries and recruitment. Plain HTML, CSS and JS, with no build step, so it runs on GitHub Pages as-is.
 
-## Pages
-| File | Purpose |
+## Pages and URLs (mirror acttoday.com exactly)
+Every page lives at the same address as on acttoday.com, so a WordPress build needs no redirects.
+
+| URL | Template |
 |---|---|
-| `index.html` | Home: two paths (business / careers), solutions, AI + human demo, animated film, industries, 3D globe of sites, insights |
-| `solutions.html` | All 9 Total Experience solutions, launch process |
-| `industries.html` | 11 industries |
-| `about.html` | ESOP story, timeline, locations globe |
-| `careers.html` | Role finder (links to Dayforce), "life at ACT" film, benefits, hiring steps, FAQ |
-| `insights.html` + `insights/*.html` | Articles and news with category filters |
-| `industries/*.html` | One page per industry (11): challenges, ACT advantage, services, common programs |
-| `savings-calculator.html` | Interactive savings estimate with lead capture (estimate is attached to the enquiry) |
-| `find-your-role.html` | 6-question careers quiz → role + site → Dayforce or recruiter call-back. Also embedded on Careers. Use as the landing page for recruitment ads |
-| `contact.html` | B2B enquiry form and careers form (tabbed; `?type=careers` opens careers) |
+| `/` | Homepage |
+| `/solutions/` + 9 × `/solutions/{customer-care, technical-support, artificial-intelligence, fraud-prevention, concierge, back-office, collections, omnichannel, sales}/` | Solutions overview + solution template |
+| `/industries/` + 11 × `/industries/{slug}/` (incl. `retail`) | Industry template. `banking-wealth-management` is new (no live page today) |
+| `/why-act/`, `/about-act/`, `/life-at-act/` | Company pages |
+| `/careers/`, `/careers-faqs/` | Careers + FAQs by location (with follow-up form) |
+| `/blog/`, `/blog/{post}/` | Blog listing + single post template (existing 69 posts keep their URLs) |
+| `/newsroom/`, `/resources/` | News listing; reports, case studies, webinars |
+| `/contact/` | Contact |
+| `/savings-calculator/`, `/find-your-role/` | **New** pages (no existing URL) |
+
+In WordPress: keep each page's slug, use custom post types for Industries/Solutions, and the existing posts, news, reports, case studies and webinars simply pick up the new theme.
 
 ## Brand
 Taken from acttoday.com and set in `:root` in `assets/css/site.css`.
